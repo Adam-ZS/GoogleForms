@@ -12,10 +12,20 @@ from selenium.webdriver.common.by import By
 
 from . import model as m
 from .answers import AnswerBook, build_book, normalise_answer, random_answer
-from .prompts import write_prompt
+from .prompts import write_prompt, write_theory_template
 from .util import clean, pause, truncate
 
 MAX_PAGES_HARD = 40
+
+
+def _blank(value) -> bool:
+    if value is None:
+        return True
+    if isinstance(value, str):
+        return not value.strip()
+    if isinstance(value, (list, tuple, set, dict)):
+        return not value
+    return False
 
 
 @dataclass
@@ -122,6 +132,8 @@ def prepare(driver, provider, url: str, config: dict, answers_path: str, prompt_
     book = build_book(questions, config, seed)
     book.save(answers_path, url, title, seed)
     write_prompt(prompt_path, title, questions)
+    theory_path = str(Path(prompt_path).with_name("theory-answers.yaml"))
+    write_theory_template(theory_path, title, questions)
     return questions, book, title
 
 
@@ -153,9 +165,9 @@ def run_submissions(driver, provider, url: str, book: AnswerBook | None, config:
 
             for question in questions:
                 value, _source = book.resolve(question) if book else (None, None)
-                if value is None and options.random:
+                if _blank(value) and options.random:
                     value = random_answer(question, config, rng)
-                if value is None:
+                if _blank(value):
                     if question.required:
                         missing.append(f"{question.qid} ({truncate(question.text, 48)})")
                     continue

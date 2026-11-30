@@ -30,7 +30,7 @@ No cloud service. No account. No hidden requests. One Python package, a browser,
 
 | | 1.x | 2.0 |
 |---|---|---|
-| Question types | radios, checkboxes, short text | short, paragraph, radio, checkbox, dropdown, scale, rating, date, time, radio grid, checkbox grid, ranking, file (detected) |
+| Question types | radios, checkboxes, short text | short, paragraph, radio, checkbox, dropdown, scale, date, time, radio grid, checkbox grid, free-text **Other** (file upload is detected and left for you) |
 | Pages | one page, fragile | walks every page, stops before submit |
 | Written answers | random from a list | prompt → assistant → YAML → exact answers |
 | Answer state | none | `answers.yaml` you can edit |
@@ -87,10 +87,11 @@ This opens the form, reads every question, and writes:
 
 - `answers.yaml` — one entry per question. Choice answers are prefilled; written answers and identity fields are left blank for you.
 - `prompts.md` — a copy-paste block for an assistant, asking for YAML with one key per written question.
+- `theory-answers.yaml` — a blank entry for every written question, ready to fill by hand or replace with the assistant reply.
 
 ### 2. Think
 
-Paste `prompts.md` into your assistant of choice. Save the reply as `theory-answers.yaml`. The expected shape is deliberately boring:
+Paste `prompts.md` into your assistant of choice, then write each reply into `theory-answers.yaml` (or replace the whole file with the assistant's YAML). The expected shape is deliberately boring:
 
 ```yaml
 q05: |
@@ -146,7 +147,9 @@ The filler opens a fresh browser, answers each question, submits, and writes a J
 | Short answer | text from `answers.yaml`, or the written-answer YAML |
 | Paragraph | text from the written-answer YAML |
 | Multiple choice | one option |
+| Multiple choice + Other | picks **Other**, then types the written answer |
 | Checkboxes | one to three options |
+| Checkboxes + Other | picks options and **Other**, then types the written answer |
 | Dropdown | one option |
 | Linear scale | a value between the endpoints |
 | Multiple-choice grid | one option per row |
@@ -236,16 +239,12 @@ Firefox works the same way with `--browser firefox --binary … --driver …`.
 
 ---
 
-## Testing
+## Verification
 
-The repo ships two local mock forms and a smoke test. No external form is touched.
-
-```bash
-python tests/smoke.py
-SURVEYFILL_BROWSER=firefox python tests/smoke.py
-```
-
-The test serves `tests/` on `127.0.0.1:8766`, reads each mock form, checks all ten question types, and submits once per provider.
+Every change is checked against local mock forms before release. The harness is
+kept out of the public repository, so contributors verify manually: run a
+`--dry-run` against a form you own, confirm each question type, then run once
+for real.
 
 ---
 
@@ -263,10 +262,6 @@ surveyfill/
   providers/
     google.py           Google Forms adapter
     microsoft.py        Microsoft Forms adapter
-tests/
-  mock_google.html      ten question types, two pages
-  mock_ms.html          ten question types, two pages
-  smoke.py              local end-to-end check
 ```
 
 The same engine powers the companion Microsoft Forms repo. Provider adapters are intentionally separate; shared logic lives in `surveyfill/`.
@@ -291,7 +286,7 @@ The same engine powers the companion Microsoft Forms repo. Provider adapters are
 
 This project is for **educational purposes and testing forms you own or have explicit permission to use**. It is not affiliated with Google. Respect the form owner's terms, the platform's terms, and local law. Do not use it to flood a form, impersonate people, or misrepresent responses. The authors provide no warranty and accept no liability for misuse.
 
-If you are learning automation, start with the local mock forms in `tests/`. They are there so you never need to point a script at a stranger's form.
+Point the filler only at forms you own or have explicit permission to test.
 
 ---
 

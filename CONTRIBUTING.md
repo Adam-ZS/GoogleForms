@@ -25,19 +25,12 @@ pip install -r requirements.txt
 The project has two runtime dependencies, `selenium` and `PyYAML`. Please do not
 add a third without a strong reason; the small dependency surface is a feature.
 
-## Run the tests
+## Verify your change
 
-```bash
-python tests/smoke.py
-SURVEYFILL_BROWSER=firefox python tests/smoke.py
-```
-
-The smoke test serves the two local mock forms on `127.0.0.1:8766`, checks all
-ten question types, and submits once per provider. It never touches an external
-form.
-
-If you add a question type, add a matching block to **both** mock forms and
-extend the type assertion in `tests/smoke.py`.
+The end-to-end harness lives outside the public repository. Before opening a pull
+request, run a `--dry-run` against a form you own and confirm every question type
+you touched, in Chrome and Firefox. The maintainer runs the full mock suite
+before release.
 
 ## Style
 
@@ -65,14 +58,14 @@ A provider lives in `surveyfill/providers/` and implements the small surface in
 | `submitted(driver)` | Detect the confirmation page. |
 
 Register the class in `providers/__init__.py`. Add the URL pattern to the CLI
-help text. Add a mock page and a smoke assertion. Never make the shared runner
+help text. Never make the shared runner
 aware of a provider-specific selector.
 
 ## Pull request checklist
 
-- [ ] `python tests/smoke.py` passes in Chrome and Firefox.
+- [ ] Manual check in Chrome and Firefox against a form you own.
 - [ ] New or changed behavior is documented in `README.md`.
-- [ ] No external form, real name, email, token, or private URL is committed.
+- [ ] No test fixtures, captured form data, real name, email, token, or private URL is committed.
 - [ ] No new dependency unless the PR explains why.
 - [ ] The change respects the educational-use scope in the README.
 

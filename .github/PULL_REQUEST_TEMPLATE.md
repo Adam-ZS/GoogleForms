@@ -8,8 +8,7 @@
 
 ## Tests
 
-- [ ] `python tests/smoke.py` (Chrome)
-- [ ] `SURVEYFILL_BROWSER=firefox python tests/smoke.py`
+- [ ] Manual check in Chrome and Firefox against a form you own
 - [ ] Manual run against a local mock form
 
 ## Checklist

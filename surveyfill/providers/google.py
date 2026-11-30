@@ -272,14 +272,29 @@ class GoogleProvider(Provider):
 
             if qtype in (m.RADIO, m.SCALE, m.RATING):
                 radios = [element for element in block.find_elements(By.CSS_SELECTOR, "div[role='radio']") if self.visible(element)]
-                return self._click_option(driver, radios, str(value))
+                if self._click_option(driver, radios, str(value)):
+                    return True
+                other = self.other_option(driver, radios)
+                if other is not None and self.js_click(driver, other):
+                    pause(0.25)
+                    return self.fill_other(driver, block, str(value))
+                return False
 
             if qtype == m.CHECKBOX:
                 values = value if isinstance(value, (list, tuple)) else [value]
                 boxes = [element for element in block.find_elements(By.CSS_SELECTOR, "div[role='checkbox']") if self.visible(element)]
                 clicked = False
+                unmatched = []
                 for wanted in values:
-                    clicked = self._click_option(driver, boxes, str(wanted)) or clicked
+                    if self._click_option(driver, boxes, str(wanted)):
+                        clicked = True
+                    else:
+                        unmatched.append(str(wanted))
+                if unmatched:
+                    other = self.other_option(driver, boxes)
+                    if other is not None and self.js_click(driver, other):
+                        pause(0.25)
+                        clicked = self.fill_other(driver, block, ", ".join(unmatched)) or clicked
                 return clicked
 
             if qtype in (m.GRID_RADIO, m.GRID_CHECKBOX):

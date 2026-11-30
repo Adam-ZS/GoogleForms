@@ -12,6 +12,8 @@ All notable changes to this project are documented here. The format follows
 - Question support for short answer, paragraph, multiple choice, checkboxes,
   dropdown, linear scale, rating, date, time, multiple-choice grid, and checkbox
   grid. File upload and ranking are detected and reported.
+- Free-text **Other** options: the filler selects Other and types the written
+  answer, so choice questions with a custom option stay fully automatic.
 - Multi-page walking with a configurable page limit.
 - `prepare` command that writes `answers.yaml` and a copy-paste prompt for
   written answers.

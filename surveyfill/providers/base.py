@@ -5,7 +5,7 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 
 from .. import model as m
-from ..util import clean, norm, pause
+from ..util import clean, is_other, norm, pause
 
 
 class Provider:
@@ -138,6 +138,30 @@ class Provider:
             return value
         except StaleElementReferenceException:
             return ""
+
+    def other_option(self, driver, elements):
+        """Find the free-text escape option in a choice group, if present."""
+        for element in elements:
+            label = (
+                clean(element.get_attribute("aria-label"))
+                or clean(element.get_attribute("data-value"))
+                or self.label_for(driver, element)
+                or clean(element.text)
+            )
+            if is_other(label):
+                return element
+        return None
+
+    def fill_other(self, driver, container, text: str) -> bool:
+        """Type into the field a provider reveals after Other is selected."""
+        inputs = [
+            element
+            for element in container.find_elements(By.CSS_SELECTOR, "input[type='text'], textarea")
+            if self.visible(element)
+        ]
+        if not inputs:
+            return False
+        return self.set_text(driver, inputs[-1], str(text))
 
     @staticmethod
     def match_label(label: str, wanted: str) -> bool:

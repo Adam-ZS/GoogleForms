@@ -66,3 +66,34 @@ def first_line(text: str) -> str:
         if line.strip():
             return line.strip()
     return ""
+
+
+OTHER_LABELS = {
+    "other",
+    "otros",
+    "otro",
+    "otra",
+    "autre",
+    "autres",
+    "andere",
+    "anderes",
+    "outro",
+    "outra",
+    "أخرى",
+    "أخر",
+    "другое",
+    "inne",
+    "inny",
+    "autre chose",
+    "otro:",
+}
+
+
+def is_other(label: str) -> bool:
+    """True when a choice label is the provider's free-text escape hatch."""
+    key = norm(label).strip(" .:;-")
+    if not key:
+        return False
+    if key in OTHER_LABELS:
+        return True
+    return key.startswith("other ") or key.startswith("other,") or key.startswith("other:")

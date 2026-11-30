@@ -10,7 +10,7 @@ except ImportError:  # pragma: no cover
     yaml = None
 
 from . import model as m
-from .util import as_list, as_map, norm
+from .util import as_list, as_map, is_other, norm
 
 THEORY_KEYS = ("theory", "chatgpt", "assistant", "draft")
 
@@ -138,7 +138,13 @@ def _pick(options: list[m.Option], config: dict, rng: random.Random) -> m.Option
     if not options:
         return None
     avoid = [norm(item) for item in config.get("avoid", [])]
-    allowed = [option for option in options if not any(word and word in norm(option.label) for word in avoid)]
+    allowed = [
+        option
+        for option in options
+        if not any(word and word in norm(option.label) for word in avoid) and not is_other(option.label)
+    ]
+    if not allowed:
+        allowed = [option for option in options if not is_other(option.label)]
     pool = allowed or options
     return rng.choice(pool)
 
@@ -164,7 +170,13 @@ def random_answer(question: m.Question, config: dict, rng: random.Random | None 
         if not options:
             return None
         avoid = [norm(item) for item in config.get("avoid", [])]
-        allowed = [option for option in options if not any(word and word in norm(option.label) for word in avoid)]
+        allowed = [
+            option
+            for option in options
+            if not any(word and word in norm(option.label) for word in avoid) and not is_other(option.label)
+        ]
+        if not allowed:
+            allowed = [option for option in options if not is_other(option.label)]
         pool = allowed or options
         count = rng.randint(1, min(3, len(pool)))
         return [option.label for option in rng.sample(pool, count)]

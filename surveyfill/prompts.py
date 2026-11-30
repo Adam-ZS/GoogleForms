@@ -50,6 +50,10 @@ def build_prompt(form_title: str, questions: list[m.Question]) -> str:
         if question.hint:
             label += f" ({clean(question.hint)})"
         lines.append(f"- `{question.qid}` — {label}")
+        if question.options:
+            lines.append(f"  options: {', '.join(question.option_labels())}")
+        if question.has_other:
+            lines.append("  note: this question has an Other free-text option; write the custom answer you would type there.")
     lines.append("")
     lines.append("<!-- COPY TO HERE -->")
     lines.append("")
@@ -66,6 +70,31 @@ def build_prompt(form_title: str, questions: list[m.Question]) -> str:
 
 def write_prompt(path: str, form_title: str, questions: list[m.Question]) -> bool:
     text = build_prompt(form_title, questions)
+    if not text:
+        return False
+    with open(path, "w", encoding="utf-8") as handle:
+        handle.write(text)
+    return True
+
+
+def build_theory_template(form_title: str, questions: list[m.Question]) -> str:
+    theory = theory_questions(questions)
+    if not theory:
+        return ""
+    lines = [
+        f"# Written answers — {clean(form_title) or 'form'}",
+        "# Fill each blank, or replace the whole file with the assistant reply.",
+        "",
+    ]
+    for question in theory:
+        lines.append(f"{question.qid}: |")
+        lines.append("  ")
+        lines.append("")
+    return "\n".join(lines)
+
+
+def write_theory_template(path: str, form_title: str, questions: list[m.Question]) -> bool:
+    text = build_theory_template(form_title, questions)
     if not text:
         return False
     with open(path, "w", encoding="utf-8") as handle:

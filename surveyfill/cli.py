@@ -194,9 +194,11 @@ def main(argv: list[str] | None = None, banner: str = "", app: str = "Form Auto 
                     print(f"  {mark} {question.qid}  {question.type_label:<{width}} {truncate(question.text, 58)}")
                 print(f"\n  answer file : {args.out}")
                 if theory:
+                    theory_path = str(Path(args.prompts).with_name("theory-answers.yaml"))
                     print(f"  prompt file : {args.prompts}")
-                    print("\n  Next: paste the prompt into your assistant, save the reply as theory-answers.yaml,")
-                    print(f"  then run: fill {args.url} -a {args.out} --theory theory-answers.yaml")
+                    print(f"  theory file : {theory_path}")
+                    print("\n  Next: fill the blanks in the theory file, or replace it with the assistant reply,")
+                    print(f"  then run: fill {args.url} -a {args.out} --theory {theory_path}")
                 else:
                     print(f"\n  Next: fill {args.url} -a {args.out}")
             return 0
@@ -212,8 +214,10 @@ def main(argv: list[str] | None = None, banner: str = "", app: str = "Form Auto 
             print(f"  {title}")
             print(f"  No answer file yet — wrote {target} ({len(questions)} questions, {theory} need writing).")
             if theory:
+                theory_path = str(Path(prompt).with_name("theory-answers.yaml"))
                 print(f"  Prompt file: {prompt}")
-                print("  Paste it into your assistant, save the reply, then run with --theory.")
+                print(f"  Theory file: {theory_path}")
+                print("  Fill the blanks, or replace it with the assistant reply, then run with --theory.")
             print(f"  Or run again with --random for a quick pass.")
             return 0
 

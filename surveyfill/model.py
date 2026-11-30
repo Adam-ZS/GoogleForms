@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from .util import norm
+from .util import norm, is_other
 
 # Canonical question types used by every provider.
 SHORT = "short"
@@ -94,6 +94,10 @@ class Question:
     def is_grid(self) -> bool:
         return self.qtype in GRID_TYPES
 
+    @property
+    def has_other(self) -> bool:
+        return any(is_other(option.label) for option in self.options)
+
     def option_labels(self) -> list[str]:
         return [option.label for option in self.options]
 
@@ -127,5 +131,7 @@ def is_identity_question(text: str) -> bool:
 def mark_theory(question: Question) -> Question:
     """Free-text answers that need a human (or an assistant) to write."""
     if question.qtype in TEXT_TYPES and not is_identity_question(question.text):
+        question.needs_theory = True
+    elif question.qtype in CHOICE_TYPES and question.has_other:
         question.needs_theory = True
     return question

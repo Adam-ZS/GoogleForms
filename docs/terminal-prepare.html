@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>prepare</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 28px; background: #0b0f14;
+    font-family: "DejaVu Sans Mono", "Liberation Mono", monospace;
+  }
+  .term {
+    width: fit-content; min-width: 800px; margin: 0 auto; background: #10161d;
+    border: 1px solid #26313d; border-radius: 12px;
+    box-shadow: 0 24px 60px rgba(0,0,0,.55); overflow: hidden;
+  }
+  .bar {
+    height: 36px; background: #151d26; border-bottom: 1px solid #26313d;
+    display: flex; align-items: center; padding: 0 14px;
+  }
+  .dot { width: 11px; height: 11px; border-radius: 50%; margin-right: 7px; }
+  .r { background: #ff5f57; } .y { background: #febc2e; } .g { background: #28c840; }
+  .name { flex: 1; text-align: center; color: #7d8a99; font-size: 12px; letter-spacing: .4px; }
+  pre {
+    margin: 0; padding: 22px 26px; color: #d7e0ea;
+    font-size: 13px; line-height: 1.55; white-space: pre;
+  }
+  .prompt { color: #7ee787; }
+  .art { color: #8fd18f; }
+  .rule { color: #3d4b5c; }
+  .head { color: #d9a441; font-weight: bold; }
+  .dim { color: #7d8a99; }
+  .ok { color: #7ee787; }
+  .path { color: #79c0ff; }
+</style>
+</head>
+<body>
+<div class="term">
+  <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="name">form_filler.py — prepare</span></div>
+<pre><span class="prompt">$</span> python form_filler.py prepare https://docs.google.com/forms/d/e/1FAIpQLSd…/viewform
+
+<span class="art">                \       /
+                 \ .--./
+    ;;          - &lt;o  o&gt;  -            ;;;
+                  | -- |              ;;;
+    ``            |    |
+                  `----'    ````''
+oO  oO  oO=====   //  \\    ====Oo  Oo  Oo
+                 //    \\
+                //      \\
+               ||©Adam-ZS||
+               ||  ~~~~  ||
+             --`'--l---l---'`--</span>
+<span class="rule">────────────────────────────────────────────────────────────────────────────────────────</span>
+  <span class="head">Google Forms · Auto Filler 2.0</span>
+<span class="rule">────────────────────────────────────────────────────────────────────────────────────────</span>
+
+  Course feedback · end of term
+  12 questions · 4 written-answer prompts
+  · q01  short answer     Full name
+  · q02  multiple choice  Which session did you attend?
+  · q03  checkboxes       Which topics were useful?
+  · q04  dropdown         How did you hear about us?
+  ✎ q05  paragraph        What worked well?
+  ✎ q06  paragraph        What should change?
+  · q07  linear scale     Rate the pace
+  · q08  choice grid      Rate each topic
+  · q09  checkbox grid    Which materials did you use?
+  · q10  date             Date of session
+  ✎ q11  short answer     One sentence takeaway
+  ✎ q12  paragraph        Anything else?
+
+  answer file : <span class="path">answers.yaml</span>
+  prompt file : <span class="path">prompts.md</span>
+
+  <span class="dim">Next: paste the prompt into your assistant, save the reply as theory-answers.yaml,</span>
+  <span class="dim">then run: fill https://… -a answers.yaml --theory theory-answers.yaml</span>
+</pre>
+</div>
+</body>
+</html>

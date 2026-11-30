@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+runs/
+answers.yaml
+theory-answers.yaml
+prompts.md
+form.json
+config.yaml
+.DS_Store
+Thumbs.db
+*.swp

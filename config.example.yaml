@@ -1,0 +1,57 @@
+# Copy to config.yaml and edit what you need.
+# Every key is optional; anything missing falls back to the defaults below.
+
+browser: auto          # auto | chrome | firefox | edge
+headless: true         # false opens a visible window
+delay: 0.6             # seconds between actions
+jitter: 0.25           # random +/- spread on the delay
+timeout: 20            # element wait, seconds
+max_pages: 30          # safety limit for very long forms
+retries: 1             # retry a failed run once
+width: 1280
+height: 900
+
+# Never pick an option containing one of these words.
+avoid:
+  - other
+  - prefer not to say
+  - none of the above
+  - medical
+  - أخرى
+  - اخرى
+  - لا أريد الإفصاح
+
+# Pool for short-answer questions.
+text_pool:
+  - Good
+  - Very good
+  - Excellent
+  - Satisfied
+  - Yes
+  - No
+  - N/A
+  - Okay
+  - Agree
+  - Strongly agree
+  - Noted
+  - Thank you
+
+# Pool for paragraph questions that are not marked as written-answer prompts.
+paragraph_pool:
+  - The process was clear and easy to follow. Everything worked as expected and I had no issues along the way.
+  - Overall the experience was positive. The instructions were straightforward and the steps were easy to complete.
+  - I found it useful and well organised. A short summary at the beginning would make it even easier to follow.
+  - It met my expectations. The flow was logical, and I was able to finish without needing extra help.
+
+# Keep the first and last point of a linear scale out of random picks.
+scale_avoid_endpoints: false
+
+# Save a screenshot when a run fails.
+screenshot_on_error: true
+
+# Where logs and screenshots go.
+output_dir: runs
+
+# Optional explicit paths, useful on machines without a discoverable driver.
+# binary: /usr/bin/chromium
+# driver: /usr/bin/chromedriver

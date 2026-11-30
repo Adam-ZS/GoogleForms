@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sample Google Form</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #f0ebf8; margin: 0; padding: 24px; }
+  .card { background: #fff; max-width: 720px; margin: 0 auto; padding: 24px 28px; border-radius: 8px; }
+  div[role="listitem"] { border-top: 1px solid #dadce0; padding: 18px 0; }
+  div[role="heading"] { font-size: 15px; font-weight: 600; margin-bottom: 12px; }
+  div[role="radio"], div[role="checkbox"] { padding: 6px 0; cursor: pointer; }
+  div[role="radio"]::before { content: "○ "; }
+  div[role="checkbox"]::before { content: "☐ "; }
+  div[role="listbox"] { border: 1px solid #999; padding: 8px; width: 240px; cursor: pointer; }
+  #menu { display: none; border: 1px solid #999; width: 240px; background: #fff; }
+  div[role="option"] { padding: 6px 10px; cursor: pointer; }
+  div[role="option"]:hover { background: #eee; }
+  div[role="row"] { display: flex; align-items: center; }
+  div[role="rowheader"], div[role="columnheader"] { flex: 1; font-size: 13px; }
+  div[role="row"] div[role="radio"], div[role="row"] div[role="checkbox"] { flex: 1; }
+  .nav { margin-top: 20px; }
+  div[role="button"] { display: inline-block; background: #673ab7; color: #fff; padding: 10px 22px; border-radius: 4px; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div role="heading">Sample Google Form</div>
+
+  <div id="page1">
+    <div role="listitem">
+      <div role="heading">Full name *</div>
+      <input type="text" aria-label="Full name" style="width: 100%; padding: 8px;">
+    </div>
+
+    <div role="listitem">
+      <div role="heading">Pick one</div>
+      <div role="radiogroup">
+        <div role="radio" data-value="Alpha" aria-label="Alpha">Alpha</div>
+        <div role="radio" data-value="Beta" aria-label="Beta">Beta</div>
+        <div role="radio" data-value="Gamma" aria-label="Gamma">Gamma</div>
+      </div>
+    </div>
+
+    <div role="listitem">
+      <div role="heading">Pick any</div>
+      <div role="radiogroup">
+        <div role="checkbox" data-value="Red" aria-label="Red">Red</div>
+        <div role="checkbox" data-value="Green" aria-label="Green">Green</div>
+        <div role="checkbox" data-value="Blue" aria-label="Blue">Blue</div>
+      </div>
+    </div>
+
+    <div role="listitem">
+      <div role="heading">Choose a track</div>
+      <div role="listbox" aria-label="Choose a track" tabindex="0">Select…</div>
+      <div id="menu">
+        <div role="option" data-value="Design">Design</div>
+        <div role="option" data-value="Engineering">Engineering</div>
+        <div role="option" data-value="Research">Research</div>
+      </div>
+    </div>
+
+    <div role="listitem">
+      <div role="heading">Explain your choice</div>
+      <textarea aria-label="Explain your choice" style="width: 100%; height: 80px;"></textarea>
+    </div>
+
+    <div class="nav"><div role="button" jsname="OCpkoe">Next</div></div>
+  </div>
+
+  <div id="page2" style="display:none">
+    <div role="listitem">
+      <div role="heading">Preferred date</div>
+      <input type="date" aria-label="Preferred date">
+    </div>
+
+    <div role="listitem">
+      <div role="heading">Preferred time</div>
+      <input type="time" aria-label="Preferred time">
+    </div>
+
+    <div role="listitem">
+      <div role="heading">Rate the idea</div>
+      <div role="radiogroup">
+        <div role="radio" data-value="1" aria-label="1">1</div>
+        <div role="radio" data-value="2" aria-label="2">2</div>
+        <div role="radio" data-value="3" aria-label="3">3</div>
+        <div role="radio" data-value="4" aria-label="4">4</div>
+        <div role="radio" data-value="5" aria-label="5">5</div>
+      </div>
+    </div>
+
+    <div role="listitem">
+      <div role="heading">Rate each area</div>
+      <div role="row"><div role="columnheader"></div><div role="columnheader">Poor</div><div role="columnheader">Good</div><div role="columnheader">Great</div></div>
+      <div role="row">
+        <div role="rowheader">Speed</div>
+        <div role="radiogroup"><div role="radio" aria-label="Poor"></div></div>
+        <div role="radiogroup"><div role="radio" aria-label="Good"></div></div>
+        <div role="radiogroup"><div role="radio" aria-label="Great"></div></div>
+      </div>
+      <div role="row">
+        <div role="rowheader">Design</div>
+        <div role="radiogroup"><div role="radio" aria-label="Poor"></div></div>
+        <div role="radiogroup"><div role="radio" aria-label="Good"></div></div>
+        <div role="radiogroup"><div role="radio" aria-label="Great"></div></div>
+      </div>
+    </div>
+
+    <div role="listitem">
+      <div role="heading">Which extras</div>
+      <div role="row"><div role="columnheader"></div><div role="columnheader">Needed</div><div role="columnheader">Nice</div></div>
+      <div role="row">
+        <div role="rowheader">Feature A</div>
+        <div role="checkbox" aria-label="Needed"></div>
+        <div role="checkbox" aria-label="Nice"></div>
+      </div>
+      <div role="row">
+        <div role="rowheader">Feature B</div>
+        <div role="checkbox" aria-label="Needed"></div>
+        <div role="checkbox" aria-label="Nice"></div>
+      </div>
+    </div>
+
+    <div class="nav"><div role="button" jsname="M2UYVd">Submit</div></div>
+  </div>
+
+  <div id="done" style="display:none; padding: 30px 0;">
+    <div role="heading">Your response has been recorded.</div>
+  </div>
+</div>
+
+<script>
+  var trigger = document.querySelector("div[role='listbox']");
+  var menu = document.getElementById("menu");
+  trigger.addEventListener("click", function () {
+    menu.style.display = menu.style.display === "block" ? "none" : "block";
+  });
+  menu.addEventListener("click", function (event) {
+    if (event.target.getAttribute("role") === "option") {
+      trigger.textContent = event.target.textContent;
+      menu.style.display = "none";
+    }
+  });
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") {
+      menu.style.display = "none";
+    }
+  });
+  document.querySelector("div[jsname='OCpkoe']").addEventListener("click", function () {
+    document.getElementById("page1").style.display = "none";
+    document.getElementById("page2").style.display = "block";
+  });
+  document.querySelector("div[jsname='M2UYVd']").addEventListener("click", function () {
+    document.getElementById("page2").style.display = "none";
+    document.getElementById("done").style.display = "block";
+  });
+</script>
+</body>
+</html>

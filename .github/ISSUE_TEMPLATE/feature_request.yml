@@ -1,0 +1,52 @@
+name: Feature request
+description: A question type, a provider behavior, or a CLI improvement.
+title: "[feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What are you trying to do that the tool makes difficult?
+      placeholder: Our forms use a ranking question for preferences.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: What should happen instead? Keep it small and testable.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Workarounds, other tools, or a simpler version.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Question type
+        - Provider adapter
+        - CLI and output
+        - Answer file or config
+        - Documentation
+        - Tests
+        - Other
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched existing issues and the README.
+          required: true
+        - label: This stays within the educational-use scope.
+          required: true

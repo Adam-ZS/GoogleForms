@@ -1,0 +1,90 @@
+name: Bug report
+description: Something broke, stalled, or filled the wrong answer.
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Please remove names, emails, tokens, and real form
+        responses before posting. A local mock form is enough to reproduce most
+        problems.
+
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: The command, the form type, and the result.
+      placeholder: |
+        python form_filler.py fill "https://docs.google.com/forms/..." -a answers.yaml
+        It submitted, but q07 (linear scale) was left empty.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Numbered steps. Mention whether the form is public or a local mock.
+      placeholder: |
+        1. prepare the form
+        2. edit answers.yaml
+        3. fill with --headed
+    validations:
+      required: true
+
+  - type: input
+    id: expected
+    attributes:
+      label: Expected result
+      placeholder: q07 should be set to 4.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - Linux
+        - Windows
+        - macOS
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: python
+    attributes:
+      label: Python version
+      placeholder: "3.12.4"
+    validations:
+      required: true
+
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and driver
+      description: Include the `--browser`, `--binary`, and `--driver` values if you used them.
+      placeholder: chrome 131, /usr/bin/chromium, /usr/bin/chromedriver
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Output
+      description: Paste the terminal output, or the last 30 lines. Redact personal data.
+      render: text
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched existing issues.
+          required: true
+        - label: I removed personal data, tokens, and real responses.
+          required: true
+        - label: The form is mine or I have permission to test it.
+          required: true

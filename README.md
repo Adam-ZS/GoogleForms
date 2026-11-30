@@ -1,332 +1,316 @@
-# 🦜 Google Forms Auto Filler - Intelligent Auto Fill & Submit Bot
-
-This Python script automates the process of filling out and submitting Google Forms multiple times using Selenium WebDriver with Firefox.
-
-Perfect for:
-- Testing Google Forms
-- Survey simulations
-- QA automation
-- Research/demo environments
-
-It runs in headless mode (no visible browser window) for maximum speed and efficiency.
-
----
-
-# ✨ Features
-
-✔ Headless Mode – Runs invisibly for faster execution.
-
-✔ Random Answer Selection – Works with MCQs, checkboxes, grids, dropdowns, ratings, and more.
-
-✔ Intelligent Text Handling – Automatically fills short answer & paragraph questions with randomized realistic responses.
-
-✔ Smart Checkbox Handling – Selects 1-3 random checkboxes instead of all.
-
-✔ Multi-page Form Support – Automatically navigates through sections.
-
-✔ Error Recovery – Handles stale elements and retries unanswered questions.
-
-✔ Auto Form Submission – Clears cookies after every submission for clean sessions.
-
-✔ Smart Exclusions – Avoids options like "Other", "Medical", etc.
-
-✔ Performance Stats – Displays total runtime and average speed per submission.
-
----
-
-# 🚀 Supported Question Types
-
-| Question Type | Supported |
-|---|---|
-| Multiple Choice | ✅ |
-| Checkboxes | ✅ |
-| Dropdowns | ✅ |
-| Linear Scale | ✅ |
-| Grid Questions | ✅ |
-| Short Answer | ✅ |
-| Paragraph | ✅ |
-| Multi-page Forms | ✅ |
-
----
-
-# 🧠 Intelligent Text Handling
-
-The bot automatically fills text questions using randomized realistic answers.
-
-```python
-TEXT_RESPONSES = [
-    "No",
-    "None",
-    "N/A",
-    "Nothing to add",
-    "Good",
-    "Great",
-    "Excellent",
-    "Very good",
-    "Satisfactory",
-    "Acceptable",
-    "Fine",
-    "Okay",
-    "Yes",
-    "Agree",
-    "I agree",
-    "Strongly agree",
-    "Noted",
-    "Understood",
-    "Thank you",
-    "Appreciate it",
-    "Looking forward",
-    "All clear",
-    "Perfect",
-    "Sounds good",
-    "Will do",
-    "Confirmed",
-    "Acknowledged"
-]
-```
-
-Each submission gets different randomized text responses for more natural behavior.
-
----
-
-# 📦 Requirements
-
-## Python 3
-
-```bash
-sudo apt update
-sudo apt install python3 python3-pip
-```
-
----
-
-## Selenium
-
-```bash
-pip install selenium
-```
-
----
-
-## GeckoDriver (Firefox)
-
-```bash
-pip install webdriver-manager
-```
-
----
-
-## Firefox Browser
-
-```bash
-sudo apt install firefox
-```
-
----
-
-# ⚠️ If you get `error: externally-managed-environment`
-
-Use a virtual environment:
-
-```bash
-python -m venv myenv
-source myenv/bin/activate
-pip install selenium webdriver-manager
-```
-
----
-
-# 🚀 Get Started
-
-## Clone Repository
-
-```bash
-git clone https://github.com/Adam-ZS/GoogleForms.git
-cd GoogleForms
-```
-
----
-
-# 🔧 Install Dependencies
-
-Recommended:
-
-```bash
-python -m venv myenv
-source myenv/bin/activate  # Linux/macOS
-pip install selenium webdriver-manager
-```
-
-Windows:
-
-```bash
-myenv\Scripts\activate
-```
-
----
-
-# ▶️ Run The Bot
-
-```bash
-python form_fillerz.py
-```
-
----
-
-# 📋 Usage
-
-```text
-📋 Enter Google Form URL:
-🔢 How many submissions?
-```
-
-Example:
-
-```text
-📋 Enter Google Form URL: https://forms.gle/example
-🔢 How many submissions? 100
-```
-
----
-
-# ⚡ Example Output
+# Google Forms · Auto Filler 2.0
 
 ```text
                 \       /
                  \ .--./
     ;;          - <o  o>  -            ;;;
                   | -- |              ;;;
-    ``            |    |  
+    ``            |    |
                   `----'    ````''
 oO  oO  oO=====   //  \\    ====Oo  Oo  Oo
                  //    \\
-                //      \\ 
+                //      \\
                ||©Adam-ZS||
                ||  ~~~~  ||
              --`'--l---l---'`--
-
-==================================================
-Google Forms Auto Filler by Adam-ZS
-==================================================
-
-🚀 Starting 100 submissions...
-
-📝 Submitting form 1/100...
-✅ Submission 1 completed successfully!
-
-📝 Submitting form 2/100...
-✅ Submission 2 completed successfully!
-
-...
-
-==================================================
-🎉 Finished: 100/100 successful submissions
-⏱️ Total time: 210.54 seconds
-⚡ Average: 2.10 seconds per submission
-==================================================
 ```
+
+![Python](https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white)
+![Selenium](https://img.shields.io/badge/selenium-4.20%2B-43B02A?logo=selenium&logoColor=white)
+![Platforms](https://img.shields.io/badge/platform-Linux%20%7C%20Windows-4B5563)
+![License](https://img.shields.io/badge/license-MIT-2F6F4E)
+
+A small, readable toolkit for filling forms **you own or have permission to test**. It handles every question type Google Forms can render, walks multi-page forms, and leaves the written answers to you: export a prompt, get a reply from any assistant, paste it back, and let the filler do the clicking.
+
+No cloud service. No account. No hidden requests. One Python package, a browser, and a YAML file you can read.
 
 ---
 
-# 📸 Output / Results
+## Why 2.0
 
-<img width="643" height="463" alt="image" src="https://github.com/user-attachments/assets/b4cb5909-36d4-460f-a868-9fd366ca1538" />
-
-![image](https://github.com/user-attachments/assets/bbac95f2-fcf0-43b5-aaf3-acf8f51503ac)
-
----
-
-# 🔧 Customization
-
-## Add Your Own Text Responses
-
-```python
-TEXT_RESPONSES = [
-    "Custom answer 1",
-    "Custom answer 2",
-    "Another response"
-]
-```
+| | 1.x | 2.0 |
+|---|---|---|
+| Question types | radios, checkboxes, short text | short, paragraph, radio, checkbox, dropdown, scale, rating, date, time, radio grid, checkbox grid, ranking, file (detected) |
+| Pages | one page, fragile | walks every page, stops before submit |
+| Written answers | random from a list | prompt → assistant → YAML → exact answers |
+| Answer state | none | `answers.yaml` you can edit |
+| Config | constants in the script | `config.yaml` with defaults |
+| Runs | one | `-n 20`, retries, per-run reports |
+| Drivers | `webdriver_manager` | Selenium Manager, or explicit `--binary` / `--driver` |
+| Browsers | Firefox only | Chrome, Chromium, Firefox, Edge |
+| Evidence | none | optional screenshots per run |
 
 ---
 
-## Edit Excluded Options
+## Screenshots
 
-```python
-GLOBAL_EXCLUSIONS = [
-    "medical",
-    "other",
-    "__other_option__",
-    "اخرى",
-    "other:",
-    "أخرى:"
-]
-```
+**Prepare** — read the form, write the answer skeleton and the written-answer prompt.
 
----
+![prepare](docs/terminal-prepare.png)
 
-## Change Checkbox Selection Count
+**Fill** — answer, submit, report.
 
-Default:
+![fill](docs/terminal-fill.png)
 
-```python
-num_to_select = random.randint(1, min(3, len(valid)))
-```
-
-Example (1-5 selections):
-
-```python
-num_to_select = random.randint(1, min(5, len(valid)))
-```
+> Screenshots use sample data and a local mock form.
 
 ---
 
-## Disable Headless Mode
+## Install
 
-```python
-# options.add_argument("--headless")
+```bash
+git clone https://github.com/Adam-ZS/GoogleForms.git
+cd GoogleForms
+
+python -m venv .venv
+# Linux / macOS
+source .venv/bin/activate
+# Windows
+.venv\Scripts\activate
+
+pip install -r requirements.txt
 ```
+
+Requirements: Python 3.10+, Selenium 4.20+, PyYAML. A Chrome/Chromium or Firefox install. Selenium Manager fetches the matching driver automatically when you are online.
 
 ---
 
-# 🐛 Troubleshooting
+## Three steps
 
-| Problem | Fix |
+### 1. Prepare
+
+```bash
+python form_filler.py prepare "https://docs.google.com/forms/d/e/1FAIpQLS…/viewform"
+```
+
+This opens the form, reads every question, and writes:
+
+- `answers.yaml` — one entry per question. Choice answers are prefilled; written answers and identity fields are left blank for you.
+- `prompts.md` — a copy-paste block for an assistant, asking for YAML with one key per written question.
+
+### 2. Think
+
+Paste `prompts.md` into your assistant of choice. Save the reply as `theory-answers.yaml`. The expected shape is deliberately boring:
+
+```yaml
+q05: |
+  The pacing was good, but the last section felt rushed.
+q06: |
+  More examples and a short break in the middle.
+```
+
+### 3. Fill
+
+```bash
+python form_filler.py fill "https://docs.google.com/forms/d/e/1FAIpQLS…/viewform" \
+  -a answers.yaml --theory theory-answers.yaml
+```
+
+The filler opens a fresh browser, answers each question, submits, and writes a JSON report under `runs/`. Add `-n 5` for five runs, `--dry-run` to stop before submit, `--headed` to watch, `--shots` to save a screenshot per run.
+
+---
+
+## Commands
+
+| Command | What it does |
 |---|---|
-| GeckoDriver error | `pip install webdriver-manager` |
-| Firefox missing | Install Firefox |
-| Forms not submitting | Verify form URL |
-| Slow execution | Check internet speed |
-| Text inputs empty | Ensure `TEXT_RESPONSES` is not empty |
+| `prepare <url>` | Read the form; write `answers.yaml` and `prompts.md`. |
+| `fill <url>` | Fill and submit using an answer file. |
+| `inspect <url>` | Print the question list and exit. |
+
+| Flag | Default | Meaning |
+|---|---|---|
+| `-a, --answers` | `answers.yaml` | Answer file. |
+| `--theory` | — | YAML with written answers. |
+| `-n, --count` | `1` | Number of runs. |
+| `--random` | off | Ignore the answer file and pick randomly. |
+| `--dry-run` | off | Fill, do not submit. |
+| `--shots` | off | Screenshot each run. |
+| `--headed` | off | Show the browser. |
+| `--browser` | `auto` | `chrome`, `chromium`, `firefox`, `edge`. |
+| `--binary` | auto | Browser executable. |
+| `--driver` | auto | Driver executable. |
+| `--config` | `config.yaml` if present | Config file. |
+| `--delay` | `0.6` | Base pause between actions, seconds. |
+| `--seed` | random | Reproducible random answers. |
+| `--timeout` | `20` | Element wait, seconds. |
+| `--out` | `runs` | Report directory. |
+| `--provider` | auto | Force `google` for local mock pages. |
 
 ---
 
-# 📝 Notes
+## Question types
 
-- Works best on public Google Forms
-- Supports almost all Google Forms question types
-- Does not bypass CAPTCHA/security protections
-- Designed for educational/testing purposes
-- Use responsibly and with permission
+| Type | Filled as |
+|---|---|
+| Short answer | text from `answers.yaml`, or the written-answer YAML |
+| Paragraph | text from the written-answer YAML |
+| Multiple choice | one option |
+| Checkboxes | one to three options |
+| Dropdown | one option |
+| Linear scale | a value between the endpoints |
+| Multiple-choice grid | one option per row |
+| Checkbox grid | one to three options per row |
+| Date | today, or a date within the next month |
+| Time | a time between 09:00 and 17:00 |
+| Ranking | detected; fill manually |
+| File upload | detected; fill manually |
 
----
-
-# 👨‍💻 Author
-
-**Adam-ZS**
-
-GitHub: https://github.com/Adam-ZS
-
----
-
-# 📄 License
-
-MIT License
+Identity questions (name, email, phone, address, age) are deliberately left blank in `answers.yaml` with `source: manual`. Put your real details there before a live run.
 
 ---
 
-# ⭐ Support
+## Answer file
 
-If this project helped you:
+```yaml
+form_url: https://docs.google.com/forms/d/e/…/viewform
+form_title: Course feedback · end of term
+questions:
+  - id: q01
+    text: Full name
+    type: short
+    required: true
+    answer: Your Name
+    source: manual
+  - id: q02
+    text: Which session did you attend?
+    type: radio
+    required: true
+    options: [Morning, Afternoon, Evening]
+    answer: Morning
+    source: generated
+```
 
-⭐ Star the repository on GitHub.
+`source` is informational: `generated`, `manual`, or `theory`. Edit anything. The filler resolves by `id` first, then by normalised question text, so a renamed question still matches when the wording is close.
+
+---
+
+## Config
+
+Copy the example and edit what you need:
+
+```bash
+cp config.example.yaml config.yaml
+python form_filler.py fill "<url>" --config config.yaml
+```
+
+Every key has a default in `surveyfill/config.py`. The useful ones:
+
+| Key | Default | Meaning |
+|---|---|---|
+| `browser` | `auto` | Browser family. |
+| `headless` | `true` | Hide the window. |
+| `delay` | `0.6` | Base pause between actions. |
+| `jitter` | `0.25` | Random extra pause. |
+| `timeout` | `20` | Element wait. |
+| `max_pages` | `30` | Safety limit for long forms. |
+| `retries` | `1` | Retry a failed run once. |
+| `text_pool` | built in | Short-answer fallbacks. |
+| `paragraph_pool` | built in | Paragraph fallbacks. |
+| `avoid` | built in | Option labels to avoid (for example `Other`). |
+| `screenshot_on_error` | `true` | Save a shot when a run fails. |
+
+---
+
+## Offline drivers
+
+Selenium Manager needs network access the first time. If you are offline, point the tool at local binaries:
+
+```bash
+# Linux
+python form_filler.py fill "<url>" \
+  --browser chrome \
+  --binary /usr/bin/chromium \
+  --driver /usr/bin/chromedriver
+```
+
+```powershell
+# Windows
+python form_filler.py fill "<url>" `
+  --browser chrome `
+  --binary "C:\Program Files\Google\Chrome\Application\chrome.exe" `
+  --driver "C:\tools\chromedriver.exe"
+```
+
+Firefox works the same way with `--browser firefox --binary … --driver …`.
+
+---
+
+## Testing
+
+The repo ships two local mock forms and a smoke test. No external form is touched.
+
+```bash
+python tests/smoke.py
+SURVEYFILL_BROWSER=firefox python tests/smoke.py
+```
+
+The test serves `tests/` on `127.0.0.1:8766`, reads each mock form, checks all ten question types, and submits once per provider.
+
+---
+
+## Project layout
+
+```text
+form_filler.py          entry point + banner
+surveyfill/
+  browser.py            driver and binary detection
+  cli.py                prepare / fill / inspect
+  config.py             defaults and YAML merge
+  answers.py            answer book, random answers
+  prompts.py            prompt export and reply parsing
+  runner.py             page walking, runs, reports
+  providers/
+    google.py           Google Forms adapter
+    microsoft.py        Microsoft Forms adapter
+tests/
+  mock_google.html      ten question types, two pages
+  mock_ms.html          ten question types, two pages
+  smoke.py              local end-to-end check
+```
+
+The same engine powers the companion Microsoft Forms repo. Provider adapters are intentionally separate; shared logic lives in `surveyfill/`.
+
+---
+
+## Troubleshooting
+
+**`Unsupported form URL`** — use the full `https://docs.google.com/forms/d/e/…/viewform` URL, not a shortened link that redirects off-site. For a local mock page, add `--provider google`.
+
+**`NoSuchDriverException`** — Selenium Manager could not download a driver. Pass `--binary` and `--driver`, or install the driver next to the browser.
+
+**A required question was skipped** — open `answers.yaml`, find the question, set `answer` and `source: manual`. Identity fields are blank on purpose.
+
+**The page moved before the click** — raise `--delay` to `1.0`, or run `--headed` to watch the sequence.
+
+**The form has a file upload or ranking** — those are detected but not automated. Fill them by hand with `--dry-run`, or edit the form.
+
+---
+
+## Responsible use
+
+This project is for **educational purposes and testing forms you own or have explicit permission to use**. It is not affiliated with Google. Respect the form owner's terms, the platform's terms, and local law. Do not use it to flood a form, impersonate people, or misrepresent responses. The authors provide no warranty and accept no liability for misuse.
+
+If you are learning automation, start with the local mock forms in `tests/`. They are there so you never need to point a script at a stranger's form.
+
+---
+
+## Community
+
+- [Contributing](CONTRIBUTING.md)
+- [Code of Conduct](CODE_OF_CONDUCT.md)
+- [Security policy](SECURITY.md)
+- [Accessibility](ACCESSIBILITY.md)
+- [Issues](https://github.com/Adam-ZS/GoogleForms/issues)
+
+---
+
+## License
+
+MIT © 2026 Adam-ZS. See [LICENSE](LICENSE).
+
+```text
+             --`'--l---l---'`--
+               ||  ~~~~  ||
+               ||©Adam-ZS||
+```

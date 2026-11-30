@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>fill</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 28px; background: #0b0f14;
+    font-family: "DejaVu Sans Mono", "Liberation Mono", monospace;
+  }
+  .term {
+    width: fit-content; min-width: 800px; margin: 0 auto; background: #10161d;
+    border: 1px solid #26313d; border-radius: 12px;
+    box-shadow: 0 24px 60px rgba(0,0,0,.55); overflow: hidden;
+  }
+  .bar {
+    height: 36px; background: #151d26; border-bottom: 1px solid #26313d;
+    display: flex; align-items: center; padding: 0 14px;
+  }
+  .dot { width: 11px; height: 11px; border-radius: 50%; margin-right: 7px; }
+  .r { background: #ff5f57; } .y { background: #febc2e; } .g { background: #28c840; }
+  .name { flex: 1; text-align: center; color: #7d8a99; font-size: 12px; letter-spacing: .4px; }
+  pre {
+    margin: 0; padding: 22px 26px; color: #d7e0ea;
+    font-size: 13px; line-height: 1.6; white-space: pre;
+  }
+  .prompt { color: #7ee787; }
+  .rule { color: #3d4b5c; }
+  .head { color: #d9a441; font-weight: bold; }
+  .dim { color: #7d8a99; }
+  .ok { color: #7ee787; }
+  .path { color: #79c0ff; }
+  .time { color: #8b98a8; }
+</style>
+</head>
+<body>
+<div class="term">
+  <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="name">form_filler.py — fill</span></div>
+<pre><span class="prompt">$</span> python form_filler.py fill https://docs.google.com/forms/d/e/1FAIpQLSd…/viewform \
+    -a answers.yaml --theory theory-answers.yaml -n 3
+
+  <span class="head">google</span> · 3 runs · answer file
+
+<span class="ok">✓</span> 1/3 submitted  <span class="time">12.4s</span>
+<span class="ok">✓</span> 2/3 submitted  <span class="time">11.9s</span>
+<span class="ok">✓</span> 3/3 submitted  <span class="time">12.1s</span>
+
+<span class="rule">────────────────────────────────────────────────────────────────────────────────────────</span>
+  3 runs · 3 submitted · 36.4s
+  log: <span class="path">runs/run-20261128-131502.json</span>
+<span class="rule">────────────────────────────────────────────────────────────────────────────────────────</span>
+</pre>
+</div>
+</body>
+</html>

@@ -38,19 +38,21 @@ No cloud service. No account. No hidden requests. One Python package, a browser,
 | Runs | one | `-n 20`, retries, per-run reports |
 | Drivers | `webdriver_manager` | Selenium Manager, or explicit `--binary` / `--driver` |
 | Browsers | Firefox only | Chrome, Chromium, Firefox, Edge |
+| Start | prepare, edit, run again | one command, or a short menu |
+| Speed | ~20 s per run | ~11 s per run, images skipped |
 | Evidence | none | optional screenshots per run |
 
 ---
 
 ## Screenshots
 
-**Prepare** — read the form, write the answer skeleton and the written-answer prompt.
+**Menu** — paste the link, choose how many responses, press Enter.
 
-![prepare](docs/terminal-prepare.png)
+![menu](docs/terminal-menu.png)
 
-**Fill** — answer, submit, report.
+**One line** — the same run without the prompts.
 
-![fill](docs/terminal-fill.png)
+![one line](docs/terminal-run.png)
 
 > Screenshots use sample data and a local mock form.
 
@@ -75,7 +77,34 @@ Requirements: Python 3.10+, Selenium 4.20+, PyYAML. A Chrome/Chromium or Firefox
 
 ---
 
-## Three steps
+## Quick start
+
+### Menu
+
+```bash
+python form_filler.py
+```
+
+It asks for the link, how many responses, an optional theory file, and whether to show the browser. Press Enter to accept a default.
+
+```text
+  Paste form link: https://docs.google.com/forms/d/e/1FAIpQLS…/viewform
+  How many responses? [1]: 3
+  Theory answer file (optional):
+  Show the browser? [y/N]:
+```
+
+### One line
+
+```bash
+python form_filler.py "https://docs.google.com/forms/d/e/1FAIpQLS…/viewform" -n 3
+```
+
+No prepare step. It opens the form, answers every question, submits, and writes a report under `runs/`. Blank written answers are filled from the pools in `config.yaml`, so required questions do not block the run.
+
+## Written answers (optional)
+
+For exact prose instead of generated text:
 
 ### 1. Prepare
 
@@ -83,7 +112,7 @@ Requirements: Python 3.10+, Selenium 4.20+, PyYAML. A Chrome/Chromium or Firefox
 python form_filler.py prepare "https://docs.google.com/forms/d/e/1FAIpQLS…/viewform"
 ```
 
-This opens the form, reads every question, and writes:
+This writes:
 
 - `answers.yaml` — one entry per question. Choice answers are prefilled; written answers and identity fields are left blank for you.
 - `prompts.md` — a copy-paste block for an assistant, asking for YAML with one key per written question.
@@ -115,26 +144,28 @@ The filler opens a fresh browser, answers each question, submits, and writes a J
 
 | Command | What it does |
 |---|---|
+| `<url>` | One-shot: fill and submit with automatic answers. |
+| `fill <url>` | Same, or use `-a` for an answer file. |
+| `run <url>` | Alias for `fill`. |
 | `prepare <url>` | Read the form; write `answers.yaml` and `prompts.md`. |
-| `fill <url>` | Fill and submit using an answer file. |
 | `inspect <url>` | Print the question list and exit. |
 
 | Flag | Default | Meaning |
 |---|---|---|
-| `-a, --answers` | `answers.yaml` | Answer file. |
+| `-a, --answers` | — | Optional answer file. |
 | `--theory` | — | YAML with written answers. |
 | `-n, --count` | `1` | Number of runs. |
-| `--random` | off | Ignore the answer file and pick randomly. |
+| `--random` | off | Ignore any answer file and pick randomly. |
 | `--dry-run` | off | Fill, do not submit. |
 | `--shots` | off | Screenshot each run. |
 | `--headed` | off | Show the browser. |
+| `--images` | off | Load images (slower). |
 | `--browser` | `auto` | `chrome`, `chromium`, `firefox`, `edge`. |
 | `--binary` | auto | Browser executable. |
 | `--driver` | auto | Driver executable. |
 | `--config` | `config.yaml` if present | Config file. |
-| `--delay` | `0.6` | Base pause between actions, seconds. |
+| `--delay` | `0.18` | Base pause between actions, seconds. |
 | `--seed` | random | Reproducible random answers. |
-| `--timeout` | `20` | Element wait, seconds. |
 | `--out` | `runs` | Report directory. |
 | `--provider` | auto | Force `google` for local mock pages. |
 
@@ -159,7 +190,7 @@ The filler opens a fresh browser, answers each question, submits, and writes a J
 | Ranking | detected; fill manually |
 | File upload | detected; fill manually |
 
-Identity questions (name, email, phone, address, age) are deliberately left blank in `answers.yaml` with `source: manual`. Put your real details there before a live run.
+Identity questions (name, email, phone, address, age) start blank in `answers.yaml` with `source: manual`. One-shot mode fills neutral sample values unless you provide your own file.
 
 ---
 
@@ -203,14 +234,17 @@ Every key has a default in `surveyfill/config.py`. The useful ones:
 |---|---|---|
 | `browser` | `auto` | Browser family. |
 | `headless` | `true` | Hide the window. |
-| `delay` | `0.6` | Base pause between actions. |
-| `jitter` | `0.25` | Random extra pause. |
+| `delay` | `0.18` | Base pause between actions. |
+| `jitter` | `0.04` | Random extra pause. |
+| `width` / `height` | `1024 × 768` | Lite window size. |
+| `images` | `false` | Load images (slower). |
+| `autofill` | `true` | Fill blanks automatically instead of stopping. |
 | `timeout` | `20` | Element wait. |
 | `max_pages` | `30` | Safety limit for long forms. |
 | `retries` | `1` | Retry a failed run once. |
 | `text_pool` | built in | Short-answer fallbacks. |
 | `paragraph_pool` | built in | Paragraph fallbacks. |
-| `avoid` | built in | Option labels to avoid (for example `Other`). |
+| `avoid` | built in | Option labels to avoid. Free-text **Other** is handled separately. |
 | `screenshot_on_error` | `true` | Save a shot when a run fails. |
 
 ---

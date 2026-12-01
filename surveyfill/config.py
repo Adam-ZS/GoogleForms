@@ -11,16 +11,18 @@ except ImportError:  # pragma: no cover - surfaced by the CLI
 DEFAULTS: dict = {
     "browser": "auto",          # auto | chrome | firefox | edge
     "headless": True,
-    "delay": 0.6,               # seconds between actions
-    "jitter": 0.25,             # +/- random spread
+    "delay": 0.18,              # seconds between page actions
+    "jitter": 0.04,             # +/- random spread
     "timeout": 20,              # element wait, seconds
     "max_pages": 30,
     "retries": 1,
-    "width": 1280,
-    "height": 900,
+    "width": 1024,
+    "height": 768,
+    "images": False,            # lite mode: skip images
+    "autofill": True,           # fill blanks (including written answers) instead of stopping
     "avoid": [
-        "other", "prefer not to say", "none of the above", "medical",
-        "أخرى", "اخرى", "لا أريد الإفصاح",
+        "prefer not to say", "none of the above", "medical",
+        "لا أريد الإفصاح",
     ],
     "text_pool": [
         "Good", "Very good", "Excellent", "Satisfied", "Yes", "No",

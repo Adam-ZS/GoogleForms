@@ -104,7 +104,7 @@ class MicrosoftProvider(Provider):
             return []
         if not self.js_click(driver, trigger):
             return []
-        pause(0.3)
+        pause(0.15)
         options = []
         for element in driver.find_elements(By.CSS_SELECTOR, "div[role='option'], [role='option']"):
             if not self.visible(element):
@@ -302,7 +302,7 @@ class MicrosoftProvider(Provider):
                 )
                 if not self.js_click(driver, trigger):
                     return False
-                pause(0.35)
+                pause(0.15)
                 for option in driver.find_elements(By.CSS_SELECTOR, "div[role='option'], [role='option']"):
                     if self.visible(option) and self.match_label(clean(option.text), str(value)):
                         return self.js_click(driver, option)
@@ -314,7 +314,7 @@ class MicrosoftProvider(Provider):
                     return True
                 other = self.other_option(driver, radios)
                 if other is not None and self.js_click(driver, other):
-                    pause(0.25)
+                    pause(0.1)
                     return self.fill_other(driver, item, str(value))
                 return False
 
@@ -331,7 +331,7 @@ class MicrosoftProvider(Provider):
                 if unmatched:
                     other = self.other_option(driver, boxes)
                     if other is not None and self.js_click(driver, other):
-                        pause(0.25)
+                        pause(0.1)
                         clicked = self.fill_other(driver, item, ", ".join(unmatched)) or clicked
                 return clicked
 
@@ -382,14 +382,13 @@ class MicrosoftProvider(Provider):
                 return "ready_to_submit"
             if not self.js_click(driver, submit_button):
                 return "blocked"
-            pause(1.2)
-            return "submitted" if self.submitted(driver) else "blocked"
+            return "submitted" if self.wait_submitted(driver) else "blocked"
 
         next_button = self._button(driver, "nextButton", NEXT_WORDS)
         if next_button is not None:
             if not self.js_click(driver, next_button):
                 return "blocked"
-            pause(0.9)
+            pause(0.35)
             self.page += 1
             return "next"
 

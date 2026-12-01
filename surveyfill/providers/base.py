@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import time
+
 from selenium.common.exceptions import StaleElementReferenceException, WebDriverException
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
@@ -52,6 +54,15 @@ class Provider:
     def submitted(self, driver) -> bool:  # pragma: no cover
         return False
 
+    def wait_submitted(self, driver, timeout: float = 8.0) -> bool:
+        """Poll for the confirmation page instead of sleeping a fixed second."""
+        deadline = time.time() + timeout
+        while time.time() < deadline:
+            if self.submitted(driver):
+                return True
+            time.sleep(0.12)
+        return False
+
     def errors(self, driver) -> list[str]:
         out: list[str] = []
         for element in driver.find_elements(By.CSS_SELECTOR, "[aria-invalid='true'], [role='alert']"):
@@ -77,7 +88,7 @@ class Provider:
     def js_click(driver, element) -> bool:
         try:
             driver.execute_script("arguments[0].scrollIntoView({block:'center'});", element)
-            pause(0.08, 0.05)
+            pause(0.03, 0.02)
             driver.execute_script("arguments[0].click();", element)
             return True
         except (StaleElementReferenceException, WebDriverException):

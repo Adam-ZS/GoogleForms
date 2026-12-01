@@ -82,7 +82,7 @@ def _driver(kind: str, explicit: str | None) -> str | None:
     return None
 
 
-def _chrome(headless: bool, width: int, height: int, binary: str | None, driver: str | None):
+def _chrome(headless: bool, width: int, height: int, binary: str | None, driver: str | None, images: bool):
     options = ChromeOptions()
     if headless:
         options.add_argument("--headless=new")
@@ -90,32 +90,53 @@ def _chrome(headless: bool, width: int, height: int, binary: str | None, driver:
     options.add_argument("--disable-gpu")
     options.add_argument("--no-sandbox")
     options.add_argument("--disable-dev-shm-usage")
+    options.add_argument("--disable-extensions")
+    options.add_argument("--disable-background-networking")
+    options.add_argument("--disable-default-apps")
+    options.add_argument("--disable-sync")
+    options.add_argument("--metrics-recording-only")
+    options.add_argument("--no-first-run")
+    options.add_argument("--mute-audio")
     options.add_argument("--lang=en-US")
+    if not images:
+        options.add_argument("--blink-settings=imagesEnabled=false")
+    options.page_load_strategy = "eager"
     if binary:
         options.binary_location = binary
     service = ChromeService(executable_path=driver) if driver else ChromeService()
     return webdriver.Chrome(service=service, options=options)
 
 
-def _edge(headless: bool, width: int, height: int, binary: str | None, driver: str | None):
+def _edge(headless: bool, width: int, height: int, binary: str | None, driver: str | None, images: bool):
     options = EdgeOptions()
     if headless:
         options.add_argument("--headless=new")
     options.add_argument(f"--window-size={width},{height}")
     options.add_argument("--disable-gpu")
     options.add_argument("--no-sandbox")
+    options.add_argument("--disable-dev-shm-usage")
+    options.add_argument("--disable-extensions")
+    options.add_argument("--no-first-run")
+    options.add_argument("--mute-audio")
+    if not images:
+        options.add_argument("--blink-settings=imagesEnabled=false")
+    options.page_load_strategy = "eager"
     if binary:
         options.binary_location = binary
     service = EdgeService(executable_path=driver) if driver else EdgeService()
     return webdriver.Edge(service=service, options=options)
 
 
-def _firefox(headless: bool, width: int, height: int, binary: str | None, driver: str | None):
+def _firefox(headless: bool, width: int, height: int, binary: str | None, driver: str | None, images: bool):
     options = FirefoxOptions()
     if headless:
         options.add_argument("-headless")
     options.add_argument(f"--width={width}")
     options.add_argument(f"--height={height}")
+    if not images:
+        options.set_preference("permissions.default.image", 2)
+        options.set_preference("dom.image.srcset.enabled", False)
+    options.page_load_strategy = "eager"
     if binary:
         options.binary_location = binary
     service = FirefoxService(executable_path=driver) if driver else FirefoxService()
@@ -126,10 +147,11 @@ def build_driver(
     kind: str = "auto",
     headless: bool = True,
     timeout: int = 20,
-    width: int = 1280,
-    height: int = 900,
+    width: int = 1024,
+    height: int = 768,
     binary: str | None = None,
     driver: str | None = None,
+    images: bool = False,
 ):
     """Create a driver, trying the requested browser then sensible fallbacks."""
     requested = (kind or "auto").lower()
@@ -141,11 +163,11 @@ def build_driver(
             path = _binary(name, binary)
             drv = _driver(name, driver)
             if name == "chrome":
-                return _chrome(headless, width, height, path, drv)
+                return _chrome(headless, width, height, path, drv, images)
             if name == "edge":
-                return _edge(headless, width, height, path, drv)
+                return _edge(headless, width, height, path, drv, images)
             if name == "firefox":
-                return _firefox(headless, width, height, path, drv)
+                return _firefox(headless, width, height, path, drv, images)
             errors.append(f"{name}: unknown browser")
         except Exception as exc:  # noqa: BLE001 - fall through to the next engine
             errors.append(f"{name}: {exc}")

@@ -3,22 +3,22 @@
 
 browser: auto          # auto | chrome | firefox | edge
 headless: true         # false opens a visible window
-delay: 0.6             # seconds between actions
-jitter: 0.25           # random +/- spread on the delay
+delay: 0.18            # seconds between actions
+jitter: 0.04           # random +/- spread on the delay
 timeout: 20            # element wait, seconds
 max_pages: 30          # safety limit for very long forms
 retries: 1             # retry a failed run once
-width: 1280
-height: 900
+width: 1024
+height: 768
+images: false          # true loads images (slower); false is the lite default
+autofill: true         # fill blanks automatically in one-shot mode
 
 # Never pick an option containing one of these words.
+# Free-text "Other" options are handled separately.
 avoid:
-  - other
   - prefer not to say
   - none of the above
   - medical
-  - أخرى
-  - اخرى
   - لا أريد الإفصاح
 
 # Pool for short-answer questions.

@@ -32,6 +32,7 @@ def _blank(value) -> bool:
 class RunOptions:
     count: int = 1
     random: bool = False
+    autofill: bool = True
     dry_run: bool = False
     shots: bool = False
     max_pages: int = 30
@@ -115,7 +116,7 @@ def collect(driver, provider, config: dict, seed: int | None = None) -> list[m.Q
                 break
             if action != "next":
                 break
-        pause(config.get("delay", 0.6), config.get("jitter", 0.25))
+        pause(config.get("delay", 0.18), config.get("jitter", 0.04))
 
     # Renumber globally so ids stay stable across pages.
     for index, question in enumerate(questions, start=1):
@@ -165,7 +166,7 @@ def run_submissions(driver, provider, url: str, book: AnswerBook | None, config:
 
             for question in questions:
                 value, _source = book.resolve(question) if book else (None, None)
-                if _blank(value) and options.random:
+                if _blank(value) and (options.random or options.autofill):
                     value = random_answer(question, config, rng)
                 if _blank(value):
                     if question.required:
@@ -246,9 +247,9 @@ def _retry_once(driver, provider, url, book, config, options, index, rng) -> Run
             questions = provider.extract(driver)
             for question in questions:
                 value, _ = book.resolve(question) if book else (None, None)
-                if value is None and options.random:
+                if _blank(value) and (options.random or options.autofill):
                     value = random_answer(question, config, rng)
-                if value is None:
+                if _blank(value):
                     continue
                 provider.answer(driver, question, normalise_answer(question, value))
             provider.qbase += len(questions)

@@ -4,6 +4,30 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.0] — 2026-11-30
+
+### Added
+
+- One-shot mode: `python form_filler.py "<url>"` fills and submits without a
+  prepare step. Blanks, including written and identity questions, are filled
+  automatically so required fields do not block the run.
+- Interactive menu when launched with no arguments: paste the link, choose the
+  number of responses, point at an optional theory file, and toggle the browser.
+- `run` alias for `fill`.
+- Lite browser defaults: images off, eager page load, a 1024 × 768 window, and
+  background services disabled. `--images` restores images when a form needs
+  them.
+- Faster defaults: `delay 0.18`, `jitter 0.04`, submit polling instead of fixed
+  sleeps, and a shorter next-page wait. Typical runs dropped from ~20 s to ~11 s.
+- Cleaner Google Forms wordmark.
+
+### Changed
+
+- `fill` without `-a` now runs immediately instead of writing files and exiting.
+- `--answers` is optional; generated answers are used when it is absent.
+- README quick start now leads with the menu and the one-line form.
+- Identity questions receive neutral sample values in one-shot mode.
+
 ## [2.0.0] — 2026-11-30
 
 ### Added

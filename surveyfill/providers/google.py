@@ -82,7 +82,7 @@ class GoogleProvider(Provider):
             return []
         if not self.js_click(driver, trigger):
             return []
-        pause(0.3)
+        pause(0.15)
         options = []
         for element in driver.find_elements(By.CSS_SELECTOR, "div[role='option']"):
             if not self.visible(element):
@@ -258,7 +258,7 @@ class GoogleProvider(Provider):
                 trigger = block.find_element(By.CSS_SELECTOR, "div[role='listbox'], div[role='combobox']")
                 if not self.js_click(driver, trigger):
                     return False
-                pause(0.35)
+                pause(0.15)
                 options = [element for element in driver.find_elements(By.CSS_SELECTOR, "div[role='option']") if self.visible(element)]
                 for option in options:
                     label = clean(option.get_attribute("data-value")) or clean(option.text)
@@ -276,7 +276,7 @@ class GoogleProvider(Provider):
                     return True
                 other = self.other_option(driver, radios)
                 if other is not None and self.js_click(driver, other):
-                    pause(0.25)
+                    pause(0.1)
                     return self.fill_other(driver, block, str(value))
                 return False
 
@@ -293,7 +293,7 @@ class GoogleProvider(Provider):
                 if unmatched:
                     other = self.other_option(driver, boxes)
                     if other is not None and self.js_click(driver, other):
-                        pause(0.25)
+                        pause(0.1)
                         clicked = self.fill_other(driver, block, ", ".join(unmatched)) or clicked
                 return clicked
 
@@ -345,14 +345,13 @@ class GoogleProvider(Provider):
                 return "ready_to_submit"
             if not self.js_click(driver, submit_button):
                 return "blocked"
-            pause(1.0)
-            return "submitted" if self.submitted(driver) else "blocked"
+            return "submitted" if self.wait_submitted(driver) else "blocked"
 
         next_button = self._find_button(driver, ["OCpkoe"], ["next", "التالي", "suivant", "siguiente", "weiter"])
         if next_button is not None:
             if not self.js_click(driver, next_button):
                 return "blocked"
-            pause(0.8)
+            pause(0.35)
             self.page += 1
             return "next"
 

@@ -12,7 +12,7 @@ from .providers import detect
 from .runner import RunOptions, collect, prepare, run_submissions, write_report
 from .util import truncate
 
-BANNER_WIDTH = 68
+BANNER_WIDTH = 72
 
 
 def _rule(char: str = "─") -> str:
@@ -65,6 +65,7 @@ def _add_common(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--seed", type=int, help="seed for reproducible random answers")
     parser.add_argument("--binary", help="path to the browser executable")
     parser.add_argument("--driver", help="path to the webdriver executable")
+    parser.add_argument("--images", action="store_true", help="load images (slower, off by default)")
     parser.add_argument("--quiet", action="store_true", help="only print the summary")
 
 
@@ -81,7 +82,7 @@ def build_parser(app: str) -> argparse.ArgumentParser:
     p_prepare.add_argument("--prompts", default="prompts.md", help="written-answer prompt file")
     _add_common(p_prepare)
 
-    p_fill = sub.add_parser("fill", help="fill and submit the form")
+    p_fill = sub.add_parser("fill", aliases=["run"], help="fill and submit the form")
     p_fill.add_argument("url")
     p_fill.add_argument("-a", "--answers", help="answer file from `prepare`")
     p_fill.add_argument("--theory", help="YAML reply from your assistant")
@@ -114,6 +115,8 @@ def _config(args) -> dict:
         config["binary"] = args.binary
     if getattr(args, "driver", None):
         config["driver"] = args.driver
+    if getattr(args, "images", False):
+        config["images"] = True
     return config
 
 
@@ -122,17 +125,59 @@ def _driver(config: dict):
         kind=config.get("browser", "auto"),
         headless=bool(config.get("headless", True)),
         timeout=int(config.get("timeout", 20)),
-        width=int(config.get("width", 1280)),
-        height=int(config.get("height", 900)),
+        width=int(config.get("width", 1024)),
+        height=int(config.get("height", 768)),
         binary=config.get("binary"),
         driver=config.get("driver"),
+        images=bool(config.get("images", False)),
     )
 
 
+def _wizard(banner: str, app: str) -> list[str]:
+    """Ask for the link and a few options when launched with no arguments."""
+    _print_banner(banner, app)
+    print("  Interactive mode — press Enter to accept a default.")
+    print()
+    try:
+        url = input("  Paste form link: ").strip()
+        if not url:
+            print("  Nothing to do.")
+            return []
+        count = input("  How many responses? [1]: ").strip() or "1"
+        theory = input("  Theory answer file (optional): ").strip()
+        headed = input("  Show the browser? [y/N]: ").strip().lower()
+    except (EOFError, KeyboardInterrupt):
+        print()
+        return []
+
+    try:
+        count = str(max(1, int(count)))
+    except ValueError:
+        count = "1"
+
+    argv = ["fill", url, "-n", count]
+    if theory:
+        argv += ["--theory", theory]
+    if headed.startswith("y"):
+        argv += ["--headed"]
+    print()
+    return argv
+
+
 def main(argv: list[str] | None = None, banner: str = "", app: str = "Form Auto Filler") -> int:
+    argv = list(sys.argv[1:] if argv is None else argv)
+    preprinted = False
+    if not argv:
+        argv = _wizard(banner, app)
+        if not argv:
+            return 0
+        preprinted = True
+    elif argv[0] not in {"prepare", "fill", "run", "inspect"} and not argv[0].startswith("-"):
+        argv = ["fill", *argv]
+
     parser = build_parser(app)
     args = parser.parse_args(argv)
-    if not args.quiet:
+    if not args.quiet and not preprinted:
         _print_banner(banner, app)
 
     try:
@@ -203,25 +248,8 @@ def main(argv: list[str] | None = None, banner: str = "", app: str = "Form Auto 
                     print(f"\n  Next: fill {args.url} -a {args.out}")
             return 0
 
-        # fill
-        if not args.random and not args.answers:
-            target = args.answers or "answers.yaml"
-            prompt = "prompts.md"
-            questions, _book, title = prepare(
-                driver, provider, args.url, config, target, prompt, args.seed
-            )
-            theory = sum(1 for question in questions if question.needs_theory)
-            print(f"  {title}")
-            print(f"  No answer file yet — wrote {target} ({len(questions)} questions, {theory} need writing).")
-            if theory:
-                theory_path = str(Path(prompt).with_name("theory-answers.yaml"))
-                print(f"  Prompt file: {prompt}")
-                print(f"  Theory file: {theory_path}")
-                print("  Fill the blanks, or replace it with the assistant reply, then run with --theory.")
-            print(f"  Or run again with --random for a quick pass.")
-            return 0
-
-        book = AnswerBook.from_file(args.answers) if args.answers else None
+        # fill / run — one shot unless an answer file is supplied
+        book = AnswerBook.from_file(args.answers) if args.answers and not args.random else None
         if args.theory:
             if book is None:
                 book = AnswerBook()
@@ -230,6 +258,7 @@ def main(argv: list[str] | None = None, banner: str = "", app: str = "Form Auto 
         options = RunOptions(
             count=max(1, args.count),
             random=args.random,
+            autofill=True,
             dry_run=args.dry_run,
             shots=args.shots,
             max_pages=args.max_pages,
@@ -238,7 +267,8 @@ def main(argv: list[str] | None = None, banner: str = "", app: str = "Form Auto 
             quiet=args.quiet,
         )
         if not args.quiet:
-            print(f"  {provider.name} · {options.count} run{'s' if options.count != 1 else ''} · {'random' if options.random else 'answer file'}")
+            mode = "random" if options.random else ("answer file" if args.answers else "automatic")
+            print(f"  {provider.name} · {options.count} run{'s' if options.count != 1 else ''} · {mode}")
             print()
         results = run_submissions(driver, provider, args.url, book, config, options)
         _summary(results, args.url, provider.name, args.out)

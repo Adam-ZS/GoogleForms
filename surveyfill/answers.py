@@ -149,6 +149,28 @@ def _pick(options: list[m.Option], config: dict, rng: random.Random) -> m.Option
     return rng.choice(pool)
 
 
+def identity_answer(text: str) -> str | None:
+    """A harmless placeholder for name/email/phone style questions."""
+    key = norm(text)
+    if "mail" in key:
+        return "alex.morgan@example.com"
+    if any(word in key for word in ("phone", "mobile", "whatsapp", "هاتف", "جوال")):
+        return "+1 555 0134"
+    if any(word in key for word in ("age", "birth", "عمر")):
+        return "24"
+    if any(word in key for word in ("address", "street", "عنوان")):
+        return "12 Elm Street"
+    if "city" in key or "town" in key or "مدينة" in key:
+        return "Springfield"
+    if "country" in key:
+        return "United States"
+    if any(word in key for word in ("postal", "zip")):
+        return "12345"
+    if any(word in key for word in ("name", "surname", "اسم")):
+        return "Alex Morgan"
+    return None
+
+
 def _scale_choices(question: m.Question) -> list[m.Option]:
     return list(question.options)
 
@@ -197,11 +219,13 @@ def random_answer(question: m.Question, config: dict, rng: random.Random | None 
                 result[row] = [picked.label]
         return result or None
 
-    if qtype == m.SHORT:
+    if qtype in (m.SHORT, m.PARAGRAPH):
+        ident = identity_answer(question.text)
+        if ident:
+            return ident
+        if qtype == m.PARAGRAPH:
+            return rng.choice(config.get("paragraph_pool") or ["No additional comments."])
         return rng.choice(config.get("text_pool") or ["Yes"])
-
-    if qtype == m.PARAGRAPH:
-        return rng.choice(config.get("paragraph_pool") or ["No additional comments."])
 
     if qtype == m.DATE:
         days = rng.randint(0, 30)
